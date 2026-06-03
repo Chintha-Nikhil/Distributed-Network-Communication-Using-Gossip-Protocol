@@ -1,0 +1,60 @@
+import java.util.*;
+
+public class GossipNode {
+
+    private String nodeName;
+    private List<GossipNode> neighbors;
+    private Set<String> receivedMessages;
+
+    public GossipNode(String nodeName) {
+        this.nodeName = nodeName;
+        this.neighbors = new ArrayList<>();
+        this.receivedMessages = new HashSet<>();
+    }
+
+    public void addNeighbor(GossipNode neighbor) {
+        neighbors.add(neighbor);
+    }
+
+    public void receiveMessage(String message) {
+
+        if (!receivedMessages.contains(message)) {
+
+            receivedMessages.add(message);
+
+            System.out.println(
+                nodeName + " received: " + message
+            );
+
+            gossip(message);
+        }
+    }
+
+    private void gossip(String message) {
+
+        Random random = new Random();
+
+        if (!neighbors.isEmpty()) {
+
+            GossipNode neighbor =
+                neighbors.get(random.nextInt(neighbors.size()));
+
+            neighbor.receiveMessage(message);
+        }
+    }
+
+    public static void main(String[] args) {
+
+        GossipNode nodeA = new GossipNode("Node A");
+        GossipNode nodeB = new GossipNode("Node B");
+        GossipNode nodeC = new GossipNode("Node C");
+        GossipNode nodeD = new GossipNode("Node D");
+
+        nodeA.addNeighbor(nodeB);
+        nodeB.addNeighbor(nodeC);
+        nodeC.addNeighbor(nodeD);
+        nodeD.addNeighbor(nodeA);
+
+        nodeA.receiveMessage("Hello Distributed Network");
+    }
+}
